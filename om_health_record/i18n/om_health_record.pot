@@ -1,0 +1,1006 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* om_health_record
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 06:50+0000\n"
+"PO-Revision-Date: 2026-12-29 06:50+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_allergy_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_condition_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_note_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_vital_signs_view_form
+msgid ". The signed version counts until you sign this one."
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_vital_signs_view_form
+msgid "<span class=\"ms-2\">%</span>"
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_vital_signs_view_form
+msgid "<span class=\"ms-2\">mmHg</span>"
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_vital_signs_view_form
+msgid "<span class=\"ms-2\">per minute</span>"
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_vital_signs_view_form
+msgid "<span class=\"mx-2\">/</span>"
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_encounter_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_patient_view_form
+msgid "<strong>Allergies</strong>"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.module.module,description:base.module_om_health_record
+msgid ""
+"=============\n"
+"Health Record\n"
+"=============\n"
+"\n"
+"The notes, allergies, conditions and vital signs of a patient. They are signed, and corrected\n"
+"without losing the old version.\n"
+"\n"
+"**Stage: alpha.** The fields can still change, and no upgrade is promised yet. Try it with the\n"
+"demo data, not with real patients.\n"
+"\n"
+"Set it up\n"
+"=========\n"
+"\n"
+"* *Health > Configuration > Note Templates*: the headings a note starts with, for example for a first\n"
+"  visit. A health manager writes them.\n"
+"* *Health > Configuration > Settings*: the units of the vital signs, °C, kg and cm or °F, lb and in.\n"
+"  They can be changed on each line.\n"
+"\n"
+"Use it\n"
+"======\n"
+"\n"
+"* **Notes:** open the visit and click *Write a Note*. Choose a template if you like, write, *Sign*.\n"
+"  *Health > Notes* shows the ones you still have to sign.\n"
+"* **Allergies:** *Add an Allergy*, on the visit or on the patient. The active allergies are at the\n"
+"  top of every visit and of the patient file. One that nobody signed yet is shown too, marked *not\n"
+"  signed*.\n"
+"* *No allergy recorded* means that nothing was written, not that the patient has no allergy.\n"
+"* **Vital signs:** *Take Vital Signs* on the visit. One line for all of them, signed once. Leave 0\n"
+"  for what you did not measure: it is shown empty.\n"
+"* **Conditions:** *Add a Condition* on the visit or on the patient. When it is over, correct it to\n"
+"  *Resolved*.\n"
+"* Practitioners write all of it. Nurses write allergies and vital signs, and read the rest. Both\n"
+"  only for the patients in their care. The other roles see none of it.\n"
+"\n"
+"How an entry works\n"
+"==================\n"
+"\n"
+"* **Draft:** an entry can be changed and deleted until it is signed.\n"
+"* **Signed:** nobody changes or deletes it, also not the code of another app. Its lines neither.\n"
+"* **Corrected:** a correction is a new draft with the same content and a reason. The signed entry\n"
+"  counts until the correction is signed. Then it is *replaced*, and stays readable.\n"
+"* Who opens an entry is written in the access log of the health app.\n"
+"\n"
+"Good to know\n"
+"============\n"
+"\n"
+"* When two patient files are merged, the signed entries move to the file that is kept.\n"
+"* A correction stays in the file of the same patient.\n"
+"* A patient file shared by several companies shows the allergies and conditions written in\n"
+"  all of them.\n"
+"* A value is never converted to another unit, judged or marked as too high or too low.\n"
+"* This app gives no medical advice. Whoever installs it answers for the laws of their country.\n"
+"\n"
+"For developers\n"
+"==============\n"
+"\n"
+"Inherit the mixin, and point the two links to your own model::\n"
+"\n"
+"    class OmHealthEyeExam(models.Model):\n"
+"        _name = 'om.health.eye.exam'\n"
+"        _description = \"Eye Exam\"\n"
+"        _inherit = ['om.health.entry.mixin']\n"
+"\n"
+"        replaces_id = fields.Many2one('om.health.eye.exam')\n"
+"        replaced_by_id = fields.Many2one('om.health.eye.exam')\n"
+"\n"
+"        od_sphere = fields.Float(string=\"Sphere (Right)\")\n"
+"\n"
+"Give the access rows in ``security/ir.access.csv``: the care roles for the patients in their care,\n"
+"and the companies. The other roles get none::\n"
+"\n"
+"    id,name,model_id,group_id/id,operation,domain\n"
+"    eye_exam_care,Eye exam: in my care,om.health.eye.exam,om_health.group_health_clinical,crud,\"[('patient_id', 'any', [('in_my_care', '=', True)])]\"\n"
+"    eye_exam_company,Eye exam: companies,om.health.eye.exam,,crud,\"[('company_id', 'in', company_ids)]\"\n"
+"\n"
+"In the form, call ``action_sign`` and ``action_correct`` with two buttons, show the author, the\n"
+"date and who signed, and make the fields read only when ``state != 'draft'``. Show\n"
+"``correction_reason`` when ``replaces_id`` is set: it is needed to sign a correction.\n"
+"\n"
+"Lines, if you need them, inherit ``om.health.entry.line.mixin`` and have a required ``entry_id``.\n"
+"Set ``copy=True`` on the one2many of the entry, or a correction starts without its lines.\n"
+"\n"
+"``models/om_health_allergy.py`` and its view are a small, complete example.\n"
+msgstr ""
+
+#. module: om_health_record
+#. odoo-python
+#: code:addons/om_health_record/models/om_health_condition.py:0
+msgid "A condition cannot end before it starts."
+msgstr ""
+
+#. module: om_health_record
+#. odoo-python
+#: code:addons/om_health_record/models/om_health_entry_mixin.py:0
+msgid "A correction stays in the file of the same patient."
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.constraint,message:om_health_record.constraint_om_health_vital_signs_values_positive
+msgid "A measurement cannot be negative."
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,help:om_health_record.field_om_health_allergy__substance
+msgid "A medicine, a food, a material..."
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.actions.act_window,help:om_health_record.om_health_note_action
+msgid ""
+"A note is written from the visit of the patient. Remove the filters to see "
+"the signed ones."
+msgstr ""
+
+#. module: om_health_record
+#. odoo-python
+#: code:addons/om_health_record/models/om_health_entry_line_mixin.py:0
+#: code:addons/om_health_record/models/om_health_entry_mixin.py:0
+msgid "A signed entry cannot be changed. Correct it instead."
+msgstr ""
+
+#. module: om_health_record
+#. odoo-python
+#: code:addons/om_health_record/models/om_health_entry_mixin.py:0
+msgid "A signed entry cannot be deleted. Correct it instead."
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_note_template__active
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_allergy__status__active
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_condition__status__active
+msgid "Active"
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_encounter_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_patient_view_form
+msgid "Add a Condition"
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.actions.act_window,help:om_health_record.om_health_note_template_action
+msgid "Add a note template"
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_encounter_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_patient_view_form
+msgid "Add an Allergy"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_patient__allergy_ids
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_patient_view_form
+msgid "Allergies"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_encounter__allergy_summary
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_patient__allergy_summary
+msgid "Allergies in Short"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model,name:om_health_record.model_om_health_allergy
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_allergy_view_form
+msgid "Allergy"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_allergy__status
+msgid "Allergy Status"
+msgstr ""
+
+#. module: om_health_record
+#. odoo-python
+#: code:addons/om_health_record/models/om_health_condition.py:0
+msgid "An active condition has no end date."
+msgstr ""
+
+#. module: om_health_record
+#. odoo-python
+#: code:addons/om_health_record/models/om_health_entry_mixin.py:0
+msgid "An entry is signed or corrected with its buttons only."
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_allergy_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_condition_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_note_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_vital_signs_view_form
+msgid "An old version. It was replaced by"
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_note_template_view_form
+msgid "Archived"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__pressure_text
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_vital_signs_view_form
+msgid "Blood Pressure"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model,name:om_health_record.model_om_health_entry_mixin
+msgid "Clinical Entry"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_patient__note_ids
+msgid "Clinical Notes"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model,name:om_health_record.model_res_company
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_allergy__company_id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_condition__company_id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_entry_mixin__company_id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_note__company_id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_note_template__company_id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__company_id
+msgid "Company"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model,name:om_health_record.model_om_health_condition
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_condition__description
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_condition_view_form
+msgid "Condition"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_condition__status
+msgid "Condition Status"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_encounter__condition_ids
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_patient__condition_ids
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_encounter_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_patient_view_form
+msgid "Conditions"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model,name:om_health_record.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: om_health_record
+#: model:om.health.note.template,name:om_health_record.note_template_visit
+msgid "Consultation (demo)"
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_allergy_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_condition_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_note_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_vital_signs_view_form
+msgid "Correct"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_allergy__replaces_id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_condition__replaces_id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_entry_mixin__replaces_id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_note__replaces_id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__replaces_id
+msgid "Correction Of"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_allergy__create_uid
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_condition__create_uid
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_note__create_uid
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_note_template__create_uid
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_allergy__create_date
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_condition__create_date
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_note__create_date
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_note_template__create_date
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_condition__details
+msgid "Details"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__diastolic
+msgid "Diastolic Pressure"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_allergy__display_name
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_condition__display_name
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_encounter__display_name
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_entry_line_mixin__display_name
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_entry_mixin__display_name
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_note__display_name
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_note_template__display_name
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_patient__display_name
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__display_name
+#: model:ir.model.fields,field_description:om_health_record.field_res_company__display_name
+#: model:ir.model.fields,field_description:om_health_record.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_allergy__state__draft
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_condition__state__draft
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_entry_mixin__state__draft
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_note__state__draft
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_vital_signs__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,help:om_health_record.field_om_health_note_template__company_id
+msgid "Empty: the template is for all the companies."
+msgstr ""
+
+#. module: om_health_record
+#. odoo-python
+#: code:addons/om_health_record/models/om_health_vital_signs.py:0
+msgid "Enter at least one measurement before you sign."
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:om.health.note.template,body:om_health_record.note_template_visit
+msgid "Examination"
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_note_template_view_form
+msgid "For all companies"
+msgstr ""
+
+#. module: om_health_record
+#. odoo-python
+#: code:addons/om_health_record/models/om_health_entry_mixin.py:0
+msgid "Give the reason for the correction before you sign."
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.module.module,shortdesc:base.module_om_health_record
+msgid "Health Record"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__height
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_encounter_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_patient_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_vital_signs_view_form
+msgid "Height"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__height_unit
+msgid "Height Unit"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__height_text
+msgid "Height with Unit"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_allergy__id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_condition__id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_encounter__id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_entry_line_mixin__id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_entry_mixin__id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_note__id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_note_template__id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_patient__id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__id
+#: model:ir.model.fields,field_description:om_health_record.field_res_company__id
+#: model:ir.model.fields,field_description:om_health_record.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,help:om_health_record.field_om_health_note__template_id
+msgid "Its text is added to the note."
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_allergy__write_uid
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_condition__write_uid
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_note__write_uid
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_note_template__write_uid
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_allergy__write_date
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_condition__write_date
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_note__write_date
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_note_template__write_date
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_vital_signs_view_form
+msgid "Leave 0 for what you did not measure."
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model,name:om_health_record.model_om_health_entry_line_mixin
+msgid "Line of a Clinical Entry"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__date
+msgid "Measured On"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_allergy__severity__mild
+msgid "Mild"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_allergy__severity__moderate
+msgid "Moderate"
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_note_view_search
+msgid "My Notes"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_note_template__name
+msgid "Name"
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_encounter_view_form
+msgid "No allergy recorded"
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.actions.act_window,help:om_health_record.om_health_note_action
+msgid "No note to sign"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model,name:om_health_record.model_om_health_note
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_note__body
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_note_view_form
+msgid "Note"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model,name:om_health_record.model_om_health_note_template
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_note_template_view_form
+msgid "Note Template"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.actions.act_window,name:om_health_record.om_health_note_template_action
+#: model:ir.ui.menu,name:om_health_record.menu_note_templates
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_note_template_view_list
+msgid "Note Templates"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.actions.act_window,name:om_health_record.om_health_note_action
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_encounter__note_ids
+#: model:ir.ui.menu,name:om_health_record.menu_notes
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_encounter_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_note_view_list
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_note_view_search
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_patient_view_form
+msgid "Notes"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.module.module,summary:base.module_om_health_record
+msgid ""
+"Notes, allergies, conditions and vital signs, signed, and corrected without "
+"losing the old version"
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_allergy_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_condition_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_note_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_vital_signs_view_form
+msgid "Once signed, it cannot be changed or deleted, only corrected. Sign it?"
+msgstr ""
+
+#. module: om_health_record
+#. odoo-python
+#: code:addons/om_health_record/models/om_health_entry_mixin.py:0
+msgid "Only a signed entry that was not replaced can be corrected."
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_encounter_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_patient_view_form
+msgid "Open"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__oxygen_text
+msgid "Oxygen"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__oxygen_saturation
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_vital_signs_view_form
+msgid "Oxygen Saturation"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model,name:om_health_record.model_om_health_patient
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_allergy__patient_id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_condition__patient_id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_entry_mixin__patient_id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_note__patient_id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__patient_id
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_note_view_search
+msgid "Patient"
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:om.health.note.template,body:om_health_record.note_template_visit
+msgid "Plan"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__pulse
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_encounter_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_patient_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_vital_signs_view_form
+msgid "Pulse"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__pulse_text
+msgid "Pulse per Minute"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_allergy__reaction
+msgid "Reaction"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_allergy__correction_reason
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_condition__correction_reason
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_entry_mixin__correction_reason
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_note__correction_reason
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__correction_reason
+msgid "Reason for the Correction"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_allergy__state__replaced
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_condition__state__replaced
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_entry_mixin__state__replaced
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_note__state__replaced
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_vital_signs__state__replaced
+msgid "Replaced"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_allergy__replaced_by_id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_condition__replaced_by_id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_entry_mixin__replaced_by_id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_note__replaced_by_id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__replaced_by_id
+msgid "Replaced By"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_allergy__status__resolved
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_condition__status__resolved
+msgid "Resolved"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_note_template__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_allergy__severity__severe
+msgid "Severe"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_allergy__severity
+msgid "Severity"
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_allergy_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_condition_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_note_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_vital_signs_view_form
+msgid "Sign"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_allergy__state__signed
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_condition__state__signed
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_entry_mixin__state__signed
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_note__state__signed
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_vital_signs__state__signed
+msgid "Signed"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_allergy__signed_by_id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_condition__signed_by_id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_entry_mixin__signed_by_id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_note__signed_by_id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__signed_by_id
+msgid "Signed By"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_allergy__date_signed
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_condition__date_signed
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_entry_mixin__date_signed
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_note__date_signed
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__date_signed
+msgid "Signed On"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_condition__date_since
+msgid "Since"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_note_template__specialty_id
+msgid "Specialty"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_allergy__state
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_condition__state
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_entry_mixin__state
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_note__state
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__state
+msgid "Status"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_allergy__substance
+msgid "Substance"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__systolic
+msgid "Systolic Pressure"
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_encounter_view_form
+msgid "Take Vital Signs"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__temperature
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_encounter_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_patient_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_vital_signs_view_form
+msgid "Temperature"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__temperature_unit
+msgid "Temperature Unit"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__temperature_text
+msgid "Temperature with Unit"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_note__template_id
+msgid "Template"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_note_template__body
+msgid "Text"
+msgstr ""
+
+#. module: om_health_record
+#. odoo-python
+#: code:addons/om_health_record/models/om_health_entry_mixin.py:0
+msgid "The entry you correct was replaced in the meantime."
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.actions.act_window,help:om_health_record.om_health_note_template_action
+msgid ""
+"The headings a practitioner starts a note from, for example for a first "
+"visit."
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_note_template_view_form
+msgid "The headings and texts the note starts with..."
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.constraint,message:om_health_record.constraint_om_health_vital_signs_oxygen_percentage
+msgid "The oxygen saturation is a percentage."
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.res_config_settings_view_form
+msgid "The units of new vital signs. The ones already written keep theirs."
+msgstr ""
+
+#. module: om_health_record
+#. odoo-python
+#: code:addons/om_health_record/models/om_health_entry_mixin.py:0
+msgid "The visit is the one of another company."
+msgstr ""
+
+#. module: om_health_record
+#. odoo-python
+#: code:addons/om_health_record/models/om_health_entry_mixin.py:0
+msgid "The visit is the one of another patient."
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_allergy_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_condition_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_note_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_vital_signs_view_form
+msgid "This corrects"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.constraint,message:om_health_record.constraint_om_health_allergy_replaces_unique
+#: model:ir.model.constraint,message:om_health_record.constraint_om_health_condition_replaces_unique
+#: model:ir.model.constraint,message:om_health_record.constraint_om_health_entry_mixin_replaces_unique
+#: model:ir.model.constraint,message:om_health_record.constraint_om_health_note_replaces_unique
+#: model:ir.model.constraint,message:om_health_record.constraint_om_health_vital_signs_replaces_unique
+msgid "This entry already has a correction."
+msgstr ""
+
+#. module: om_health_record
+#. odoo-python
+#: code:addons/om_health_record/models/om_health_entry_mixin.py:0
+msgid "This entry is already signed. Please refresh the page."
+msgstr ""
+
+#. module: om_health_record
+#. odoo-python
+#: code:addons/om_health_record/models/om_health_entry_mixin.py:0
+msgid "This file was merged into another one. Use that one."
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_note_view_search
+msgid "To Sign"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_res_company__health_unit_system
+#: model:ir.model.fields,field_description:om_health_record.field_res_config_settings__health_unit_system
+msgid "Units of the Vital Signs"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_condition__date_until
+msgid "Until"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model,name:om_health_record.model_om_health_encounter
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_allergy__encounter_id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_condition__encounter_id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_entry_mixin__encounter_id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_note__encounter_id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__encounter_id
+msgid "Visit"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model,name:om_health_record.model_om_health_vital_signs
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_encounter__vital_signs_ids
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_patient__vital_signs_ids
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_encounter_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_patient_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_vital_signs_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.res_config_settings_view_form
+msgid "Vital Signs"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__weight
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_encounter_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_patient_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_vital_signs_view_form
+msgid "Weight"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__weight_unit
+msgid "Weight Unit"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__weight_text
+msgid "Weight with Unit"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,help:om_health_record.field_om_health_allergy__reaction
+msgid "What happened, in plain words."
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:om.health.note.template,body:om_health_record.note_template_visit
+msgid "What the patient tells"
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_allergy_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_condition_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_note_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_vital_signs_view_form
+msgid "Why is the signed version corrected?"
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_note_view_search
+msgid "Without Old Versions"
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_encounter_view_form
+msgid "Write a Note"
+msgstr ""
+
+#. module: om_health_record
+#. odoo-python
+#: code:addons/om_health_record/models/om_health_note.py:0
+msgid "Write the note before you sign it."
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_note_view_form
+msgid "Write the note..."
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_allergy__author_id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_condition__author_id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_entry_mixin__author_id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_note__author_id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_vital_signs__author_id
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_note_view_search
+msgid "Written By"
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_encounter_view_form
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_note_view_list
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_note_view_search
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_patient_view_form
+msgid "Written On"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_vital_signs__height_unit__cm
+msgid "cm"
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_note_template_view_form
+msgid "e.g. First visit"
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_condition_view_form
+msgid "e.g. High blood pressure"
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_allergy_view_form
+msgid "e.g. Latex"
+msgstr ""
+
+#. module: om_health_record
+#: model_terms:ir.ui.view,arch_db:om_health_record.om_health_allergy_view_form
+msgid "e.g. Rash on the hands"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_vital_signs__height_unit__in
+msgid "in"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_vital_signs__weight_unit__kg
+msgid "kg"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_vital_signs__weight_unit__lb
+msgid "lb"
+msgstr ""
+
+#. module: om_health_record
+#. odoo-python
+#: code:addons/om_health_record/models/om_health_patient.py:0
+msgid "not signed"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_vital_signs__temperature_unit__c
+msgid "°C"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields.selection,name:om_health_record.selection__res_company__health_unit_system__metric
+msgid "°C, kg, cm"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_vital_signs__temperature_unit__f
+msgid "°F"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields.selection,name:om_health_record.selection__res_company__health_unit_system__us
+msgid "°F, lb, in"
+msgstr ""

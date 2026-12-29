@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.om.health.record</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="om_health.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='health_privacy']" position="after">
+                <block title="Vital Signs" id="health_vital_signs">
+                    <setting id="health_unit_system" company_dependent="1" help="The units of new vital signs. The ones already written keep theirs.">
+                        <field name="health_unit_system" widget="radio"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

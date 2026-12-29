@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="note_template_visit" model="om.health.note.template">
+        <field name="name">Consultation (demo)</field>
+        <field name="body" type="html"><h3>What the patient tells</h3><p><br/></p><h3>Examination</h3><p><br/></p><h3>Plan</h3><p><br/></p></field>
+    </record>
+
+    <record id="allergy_maria" model="om.health.allergy">
+        <field name="patient_id" ref="om_health.patient_maria"/>
+        <field name="substance">Latex</field>
+        <field name="reaction">Rash on the hands</field>
+        <field name="severity">moderate</field>
+    </record>
+    <function model="om.health.allergy" name="action_sign" eval="[ref('allergy_maria')]"/>
+
+    <record id="note_maria" model="om.health.note">
+        <field name="encounter_id" ref="om_health.encounter_maria"/>
+        <field name="body" type="html"><p>Cough for a week, no fever.</p></field>
+    </record>
+
+    <record id="condition_maria" model="om.health.condition">
+        <field name="patient_id" ref="om_health.patient_maria"/>
+        <field name="description">Asthma</field>
+        <field name="date_since">2010-03-01</field>
+    </record>
+    <function model="om.health.condition" name="action_sign" eval="[ref('condition_maria')]"/>
+
+    <record id="vital_signs_maria" model="om.health.vital.signs">
+        <field name="encounter_id" ref="om_health.encounter_maria"/>
+        <field name="temperature">37.2</field>
+        <field name="pulse">72</field>
+        <field name="systolic">120</field>
+        <field name="diastolic">80</field>
+        <field name="oxygen_saturation">98</field>
+        <field name="weight">64.5</field>
+        <field name="height">168</field>
+    </record>
+    <function model="om.health.vital.signs" name="action_sign" eval="[ref('vital_signs_maria')]"/>
+</odoo>

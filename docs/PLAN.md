@@ -23,7 +23,7 @@ joins two others is a bridge and installs itself.
 |---|---|---|
 | `om_health` | Patient, practitioner, facility and places, visit, roles, log of who opened a file | `mail` |
 | `om_health_code` | Code lists (diagnoses, procedures, tests) and their import; no licensed list inside | `om_health` |
-| `om_health_record` | Conditions, allergies, measurements, notes, signature and correction | `om_health_code` |
+| `om_health_record` | Conditions, allergies, measurements, notes, signature and correction | `om_health`, later `om_health_code` |
 
 ### Clinic: Odoo Mates first, then everyone
 

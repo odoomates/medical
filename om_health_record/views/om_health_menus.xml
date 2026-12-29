@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_notes" parent="om_health.menu_root" action="om_health_note_action" groups="om_health.group_health_clinical" sequence="25"/>
+    <menuitem id="menu_note_templates" parent="om_health.menu_configuration" action="om_health_note_template_action" sequence="45"/>
+</odoo>

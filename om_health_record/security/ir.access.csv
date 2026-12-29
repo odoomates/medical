@@ -1,0 +1,14 @@
+id,name,model_id,group_id/id,operation,domain
+note_care,Note: in my care,om.health.note,om_health.group_health_clinical,r,"[('patient_id', 'any', [('in_my_care', '=', True)])]"
+note_practitioner,Note: practitioner,om.health.note,om_health.group_health_practitioner,crud,"[('patient_id', 'any', [('in_my_care', '=', True)])]"
+note_company,Note: companies,om.health.note,,crud,"[('company_id', 'in', company_ids)]"
+allergy_care,Allergy: in my care,om.health.allergy,om_health.group_health_clinical,crud,"[('patient_id', 'any', [('in_my_care', '=', True)])]"
+allergy_company,"Allergy: companies, a shared file shows them all",om.health.allergy,,crud,"[('patient_id.company_id', 'in', company_ids + [False])]"
+note_template_care,Note template: care roles,om.health.note.template,om_health.group_health_clinical,r,
+note_template_manager,Note template: manager,om.health.note.template,om_health.group_health_manager,crud,
+note_template_company,Note template: companies,om.health.note.template,,crud,"[('company_id', 'in', company_ids + [False])]"
+condition_care,Condition: in my care,om.health.condition,om_health.group_health_clinical,r,"[('patient_id', 'any', [('in_my_care', '=', True)])]"
+condition_practitioner,Condition: practitioner,om.health.condition,om_health.group_health_practitioner,crud,"[('patient_id', 'any', [('in_my_care', '=', True)])]"
+condition_company,"Condition: companies, a shared file shows them all",om.health.condition,,crud,"[('patient_id.company_id', 'in', company_ids + [False])]"
+vital_signs_care,Vital signs: in my care,om.health.vital.signs,om_health.group_health_clinical,crud,"[('patient_id', 'any', [('in_my_care', '=', True)])]"
+vital_signs_company,Vital signs: companies,om.health.vital.signs,,crud,"[('company_id', 'in', company_ids)]"

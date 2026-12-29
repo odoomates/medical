@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="om_health_encounter_view_form" model="ir.ui.view">
+        <field name="name">om.health.encounter.form.record</field>
+        <field name="model">om.health.encounter</field>
+        <field name="inherit_id" ref="om_health.om_health_encounter_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='state']" position="before">
+                <button name="action_new_note" type="object" string="Write a Note" invisible="not id or state in ('planned', 'cancelled')" groups="om_health.group_health_practitioner"/>
+                <button name="action_new_allergy" type="object" string="Add an Allergy" invisible="not id or state == 'cancelled'" groups="om_health.group_health_clinical"/>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-danger mb-0" role="alert" groups="om_health.group_health_clinical" invisible="not allergy_summary">
+                    <strong>Allergies</strong>
+                    <field name="allergy_summary" class="d-block" readonly="1"/>
+                </div>
+                <div class="alert alert-light mb-0" role="status" groups="om_health.group_health_clinical" invisible="not id or allergy_summary">
+                    No allergy recorded
+                </div>
+            </xpath>
+            <xpath expr="//page[@name='reason']" position="after">
+                <page string="Vital Signs" name="vital_signs" groups="om_health.group_health_clinical">
+                <button name="action_new_vital_signs" type="object" string="Take Vital Signs" class="btn-secondary mb-2" invisible="not id or state in ('planned', 'cancelled')"/>
+                <field name="vital_signs_ids" readonly="1" mode="list,kanban" nolabel="1">
+                    <list no_open="1" decoration-muted="state == 'replaced'">
+                        <field name="date"/>
+                        <field name="temperature_text" string="Temperature"/>
+                        <field name="pulse_text" string="Pulse"/>
+                        <field name="pressure_text"/>
+                        <field name="oxygen_text"/>
+                        <field name="weight_text" string="Weight"/>
+                        <field name="height_text" string="Height" optional="show"/>
+                        <field name="author_id" optional="hide"/>
+                        <field name="state" widget="badge" decoration-warning="state == 'draft'" decoration-success="state == 'signed'"/>
+                        <button name="action_open" type="object" string="Open" icon="open_in_new"/>
+                    </list>
+                    <kanban>
+                        <templates>
+                            <t t-name="card">
+                                <div class="d-flex justify-content-between">
+                                    <field name="date" class="fw-bold"/>
+                                    <field name="state" widget="badge" decoration-warning="state == 'draft'" decoration-success="state == 'signed'"/>
+                                </div>
+                                <div class="d-flex flex-wrap gap-3"><field name="temperature_text"/><field name="pulse_text"/><field name="pressure_text"/><field name="oxygen_text"/><field name="weight_text"/><field name="height_text"/></div>
+                                <div><button name="action_open" type="object" class="btn btn-link p-0">Open</button></div>
+                            </t>
+                        </templates>
+                    </kanban>
+                </field>
+                </page>
+                <page string="Notes" name="notes" groups="om_health.group_health_clinical">
+                <field name="note_ids" readonly="1" mode="list,kanban" nolabel="1">
+                    <list no_open="1" decoration-muted="state == 'replaced'">
+                        <field name="create_date" string="Written On"/>
+                        <field name="author_id"/>
+                        <field name="signed_by_id" optional="hide"/>
+                        <field name="state" widget="badge" decoration-warning="state == 'draft'" decoration-success="state == 'signed'"/>
+                        <button name="action_open" type="object" string="Open" icon="open_in_new"/>
+                    </list>
+                    <kanban>
+                        <templates>
+                            <t t-name="card">
+                                <div class="d-flex justify-content-between">
+                                    <field name="create_date"/>
+                                    <field name="state" widget="badge" decoration-warning="state == 'draft'" decoration-success="state == 'signed'"/>
+                                </div>
+                                <div><button name="action_open" type="object" class="btn btn-link p-0">Open</button></div>
+                            </t>
+                        </templates>
+                    </kanban>
+                </field>
+                </page>
+                <page string="Conditions" name="conditions" groups="om_health.group_health_clinical">
+                <button name="action_new_condition" type="object" string="Add a Condition" class="btn-secondary mb-2" invisible="not id or state in ('planned', 'cancelled')" groups="om_health.group_health_practitioner"/>
+                <field name="condition_ids" readonly="1" mode="list,kanban" nolabel="1">
+                    <list no_open="1" decoration-muted="state == 'replaced'">
+                        <field name="description"/>
+                        <field name="status"/>
+                        <field name="date_since"/>
+                        <field name="date_until" optional="show"/>
+                        <field name="author_id" optional="hide"/>
+                        <field name="state" widget="badge" decoration-warning="state == 'draft'" decoration-success="state == 'signed'"/>
+                        <button name="action_open" type="object" string="Open" icon="open_in_new"/>
+                    </list>
+                    <kanban>
+                        <templates>
+                            <t t-name="card">
+                                <div class="d-flex justify-content-between">
+                                    <field name="description" class="fw-bold"/>
+                                    <field name="state" widget="badge" decoration-warning="state == 'draft'" decoration-success="state == 'signed'"/>
+                                </div>
+                                <field name="status"/>
+                                <div><button name="action_open" type="object" class="btn btn-link p-0">Open</button></div>
+                            </t>
+                        </templates>
+                    </kanban>
+                </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
