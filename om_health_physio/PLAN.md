@@ -5,8 +5,8 @@ A prescribed series of sessions, what was done, how many are left.
 | | |
 |---|---|
 | Issue, and who builds it | [#33](https://github.com/odoomates/medical/issues/33) |
-| Depends on | `om_health_record` |
-| Stage | planned |
+| Depends on | `om_health`; `om_health_record` with the session notes |
+| Stage | alpha: models and access rights, no screens |
 
 This is a starting point, not a law. Change it in the issue, with the people who
 will use the app, before you write the code. Then keep this file up to date.
@@ -20,8 +20,8 @@ will use the app, before you write the code. Then keep this file up to date.
 
 | Model | Fields |
 |---|---|
-| `om.health.session.series` | patient, practitioner, prescribed by, number of sessions, goal, state |
-| `om.health.encounter` (extended) | series, session number |
+| `om.health.session.series` | patient, therapist, prescribed by (practitioner, or name and registration number), number of sessions, goal, previous series, missed sessions count as used, state (active, closed, cancelled) |
+| `om.health.encounter` (extended) | series, session number, state missed |
 
 ## Screens
 
@@ -37,6 +37,10 @@ will use the app, before you write the code. Then keep this file up to date.
 
 - Planning the whole series at once
 - A cancelled session is not counted
+- A missed session is counted only if the series says so (default: company, off)
+- More sessions than prescribed: a warning, or refused if the company says so
+- Left is prescribed minus done, and minus missed when they count. Still to plan is
+  left minus planned
 
 ## Left out
 

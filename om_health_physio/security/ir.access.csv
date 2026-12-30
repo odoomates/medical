@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+series_reception,Series: reception,om.health.session.series,om_health.group_health_reception,r,
+series_care,Series: in my care,om.health.session.series,om_health.group_health_clinical,r,"[('patient_id', 'any', [('in_my_care', '=', True)])]"
+series_practitioner,Series: practitioner,om.health.session.series,om_health.group_health_practitioner,cru,"[('patient_id', 'any', [('in_my_care', '=', True)])]"
+series_billing,Series: billing,om.health.session.series,om_health.group_health_billing,r,
+series_manager,Series: manager,om.health.session.series,om_health.group_health_manager,r,
+series_company,Series: companies,om.health.session.series,,crud,"[('company_id', 'in', company_ids)]"
