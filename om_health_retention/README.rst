@@ -34,7 +34,10 @@ Good to know
 
 * Nothing is deleted, archived or anonymised by this app: it only lists. A health manager
   decides, in a later version.
-* A file shared by all the companies follows the rules of every company.
+* A file shared by all the companies follows the rules of every company, and uses the highest
+  age of an adult among the companies.
+* Archived files are listed too. Merged files are not, and neither is a file with a visit that is
+  planned, arrived or in progress.
 * This app gives no medical advice. Whoever installs it answers for the laws of their country.
 
 For developers

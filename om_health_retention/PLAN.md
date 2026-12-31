@@ -31,7 +31,9 @@ will use the app, before you write the code. Then keep this file up to date.
 - A minor: a rule can count from the day the patient becomes an adult. The age is a setting.
 - No date to count from: the file is not listed. Here this also holds when one of the rules that apply has no date, so a file is never listed before a rule that still applies would let it go.
 - The record belongs to the patient at the hospital: a visit with any practitioner of the same company extends the period.
-- A file shared by all the companies (no company on it) follows the rules of every company.
+- A file shared by all the companies (no company on it) follows the rules of every company, and counts the age of an adult with the highest age among the companies.
+- Archived files are listed too, because archiving a patient does not end the duty to keep the file. Merged files are not: they only point to the file they were merged into.
+- A file with a visit that is planned, arrived or in progress is not listed: it is still in use.
 
 ## Screens
 

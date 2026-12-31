@@ -14,6 +14,8 @@ class TestRetention(HealthCommon):
         cls.Review = cls.env['om.health.retention.review']
         # no rule of another module or of the demo data may change what these tests count
         cls.Rule.search([]).write({'active': False})
+        # the shared setup gives both patients a planned visit, and an open visit keeps a file off the list
+        (cls.visit | cls.other_visit).write({'state': 'cancelled'})
         cls.rolling_3_years = cls.Rule.create(
             {'name': "3 years from the last visit", 'date_source': 'last_visit', 'amount': 3, 'unit': 'years'}
         )
@@ -125,6 +127,39 @@ class TestRetention(HealthCommon):
         self.assertTrue(self.patient.exists())
         self.assertTrue(self.patient.active)
         self.assertEqual(self.patient.encounter_ids, visits)
+
+    def test_an_archived_file_is_listed_but_a_merged_file_is_not(self):
+        self._finish_visit(self.patient, years_ago=4)
+        self._finish_visit(self.other_patient, years_ago=4)
+        self.patient.active = False
+        self.assertTrue(self._listed(self.patient), "archiving a file does not end the duty to keep it")
+        # a merged file is only a pointer to the file it was merged into
+        self.other_patient.write({'active': False, 'merged_into_id': self.patient.id})
+        self.assertFalse(self._listed(self.other_patient))
+
+    def test_a_file_with_an_open_visit_is_not_listed(self):
+        self._finish_visit(self.patient, years_ago=4)
+        self.assertTrue(self._listed(self.patient))
+        for state in ('planned', 'arrived', 'in_progress'):
+            with self.subTest(state=state):
+                visit = self.env['om.health.encounter'].create({'patient_id': self.patient.id, 'state': state})
+                self.assertFalse(self._listed(self.patient), "a visit that is open keeps the file in use")
+                visit.state = 'cancelled'
+        self.assertTrue(self._listed(self.patient), "a cancelled visit does not keep the file")
+
+    def test_a_file_shared_by_all_companies_uses_the_highest_adult_age(self):
+        adult_rule = self.Rule.create({'name': "1 year as adult", 'date_source': 'adult', 'amount': 1})
+        other_company = self.env['res.company'].create({'name': "Other Hospital", 'health_adult_age': 21})
+        self.patient.write({'company_id': False, 'birth_date': fields.Date.today() - relativedelta(years=10)})
+        self.assertEqual(
+            adult_rule.with_company(self.env.company)._end_date(self.patient),
+            self.patient.birth_date + relativedelta(years=22),
+        )
+        # the same result whichever company runs the action
+        self.assertEqual(
+            adult_rule.with_company(other_company)._end_date(self.patient),
+            self.patient.birth_date + relativedelta(years=22),
+        )
 
     # ------------------------------------------------------------------
     # Roles

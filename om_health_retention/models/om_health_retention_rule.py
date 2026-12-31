@@ -43,9 +43,17 @@ class OmHealthRetentionRule(models.Model):
         if self.date_source == 'last_visit':
             return patient.last_visit_date.date() if patient.last_visit_date else False
         if self.date_source == 'adult' and patient.birth_date:
-            age = (patient.company_id or self.env.company).health_adult_age
-            return patient.birth_date + relativedelta(years=age)
+            return patient.birth_date + relativedelta(years=self._adult_age(patient))
         return False
+
+    def _adult_age(self, patient):
+        """The age of an adult for this patient: the one of the company of the patient. A file shared
+        by all the companies takes the highest age among them, so it is never counted too early."""
+        if patient.company_id:
+            return patient.company_id.health_adult_age
+        # sudo: only the ages are read, and the result must not depend on the companies of the user
+        companies = self.env['res.company'].sudo().search([])
+        return max(companies.mapped('health_adult_age'), default=18)
 
     def _end_date(self, patient):
         """The day the period of this rule ends for this patient, or False when it has no start."""

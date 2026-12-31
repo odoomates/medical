@@ -1,4 +1,5 @@
 from odoo import api, fields, models
+from odoo.addons.om_health.models.om_health_encounter import OPEN_STATES
 
 
 class OmHealthRetentionReview(models.Model):
@@ -33,8 +34,16 @@ class OmHealthRetentionReview(models.Model):
         rules = self.env['om.health.retention.rule'].search([('kind', '=', 'patient_file')])
         due = {}
         if rules:
-            # a merged file is only a pointer to the file it was merged into
-            for patient in self.env['om.health.patient'].search([('merged_into_id', '=', False)]):
+            # a file with a visit that is planned, arrived or in progress is still in use
+            in_use = set(
+                self.env['om.health.encounter'].search([('state', 'in', OPEN_STATES)]).patient_id.ids
+            )
+            # archived files are included: archiving a patient does not end the duty to keep the file.
+            # A merged file is only a pointer to the file it was merged into.
+            patients = self.env['om.health.patient'].with_context(active_test=False).search(
+                [('merged_into_id', '=', False), ('id', 'not in', list(in_use))]
+            )
+            for patient in patients:
                 rule, end_date = rules._longest_end(patient)
                 if rule and end_date <= today:
                     due[patient.id] = {'rule_id': rule.id, 'end_date': end_date}
